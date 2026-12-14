@@ -116,7 +116,7 @@ export function inspectOutgoingRequest(requestText, sealedProfile = null, option
       findings.push({
         code: "SEALED_VAULT_LEAK",
         severity: "block",
-        label: "Sealed browser vault value detected",
+        label: `Sealed vault field (${token.key})`,
         detail: `Request contains a value from sealed field "${token.key}". Blocked before network contact.`,
       });
     }

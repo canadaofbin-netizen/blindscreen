@@ -223,12 +223,12 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 table.screening-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
 }
 table.screening-table th,
 table.screening-table td {
   text-align: left;
-  padding: 10px 10px;
+  padding: 9px 8px;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
 }
@@ -347,6 +347,10 @@ table.screening-table th {
 .verify-output { margin-top: 8px; font-size: 0.86rem; font-weight: 600; }
 .verify-ok { color: var(--ok-fg); }
 .verify-fail { color: var(--danger-fg); }
+.receipt-card .mono {
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
 .receipt-card pre {
   background: #f6f8fa;
   border: 1px solid var(--border);
@@ -439,11 +443,23 @@ body > dialog button { margin-right: 8px; }
 .assistant-review dd { margin: 0; overflow-wrap: anywhere; }
 .assistant-review details { margin: 12px 0; }
 .assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-.assistant-review .assistant-decline {
-  background: transparent;
-  color: inherit;
-  border: 1px solid currentColor;
+.assistant-review button {
+  cursor: pointer;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: #ffffff;
 }
+.assistant-review button:hover { background: var(--primary-dark); }
+.assistant-review .assistant-decline {
+  background: #ffffff;
+  color: var(--ink);
+  border: 1px solid #9aa8b8;
+}
+.assistant-review .assistant-decline:hover { background: #f1f5f9; }
 
 .site-footer {
   margin-top: 28px;
