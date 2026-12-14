@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "blindscreen_desk",
+      "front_man": "participant_coordinator",
+      "aliases": [
+        "blindscreen_desk",
+        "participant_coordinator"
+      ],
+      "url": "blindscreen_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

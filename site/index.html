@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BlindScreen — Consent-First Research Participant Matching (Open Agentic Web)</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="header-top">
+        <div>
+          <p class="eyebrow">Open Agentic Web Challenge · MVP Profile 0.3 · Browser-Local Privacy</p>
+          <h1>BlindScreen Participant Desk</h1>
+          <p class="tagline">
+            Match with psychology, neuroscience, and speech research studies without disclosing your health or medication history to labs that reject you — or to any central commercial broker.
+          </p>
+        </div>
+        <div class="header-badges">
+          <span class="header-pill">State <span id="desk-version">v1</span></span>
+          <span class="header-pill">0 Raw Health Fields Shared</span>
+        </div>
+      </div>
+      <nav class="header-nav" aria-label="Peer labs and public protocol artifacts">
+        <a href="./labs/neuroimaging/index.html">Peer Lab 1: Neuroimaging Lab (Demo)</a>
+        <a href="./labs/speech/index.html">Peer Lab 2: Speech &amp; Language Lab (Demo)</a>
+        <a href="./agent-manifest.json">agent-manifest.json</a>
+        <a href="./blindscreen_desk.network.json">blindscreen_desk.network.json</a>
+        <a href="#assistant">Open Agentic Assistant (BYOK)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="notice-bar" role="note">
+      <strong>Demo / Sample Research Environment:</strong> The two Bloomsbury peer lab sites, six study protocols, and three participant presets are clearly labelled <strong>sample/demo datasets</strong> grounded in published
+      <a href="https://www.gov.uk/government/publications/safety-guidelines-for-magnetic-resonance-imaging-equipment-in-clinical-use" target="_blank" rel="noopener noreferrer">MHRA MRI (2021)</a>,
+      <a href="https://doi.org/10.1016/j.clinph.2020.10.003" target="_blank" rel="noopener noreferrer">Rossi et al. IFCN TMS (2021)</a>, and
+      <a href="https://www.bps.org.uk/guideline/bps-code-human-research-ethics" target="_blank" rel="noopener noreferrer">BPS Ethics (2021)</a> guidance. No real health records are stored on any server.
+    </div>
+
+    <!-- STEP 1: SEALED BROWSER SCREENING VAULT -->
+    <section class="panel" aria-labelledby="vault-heading">
+      <div class="panel-head">
+        <h2 id="vault-heading">Sealed Browser Screening Vault</h2>
+        <span class="step-tag">Step 1 · Private Local State (sly_data Boundary)</span>
+      </div>
+      <p class="muted">
+        Pick a sample participant profile or edit your screening answers below. Raw health answers remain inside a private browser memory field (<code>#sealedVault</code>) and are never placed into LLM prompts, chat history, or lab requests.
+      </p>
+
+      <div class="preset-row" role="group" aria-label="Sample participant presets">
+        <button type="button" class="btn" data-preset="bilingual_retainer">Sample A: Bilingual + Metal Retainer</button>
+        <button type="button" class="btn" data-preset="english_ssri">Sample B: Native English + SSRI</button>
+        <button type="button" class="btn" data-preset="recent_tdcs">Sample C: Recent tDCS (3 Days Ago)</button>
+      </div>
+
+      <p id="vault-status" class="vault-status" role="status">Loading sealed screening vault…</p>
+
+      <form id="vault-form">
+        <div class="vault-grid">
+          <div class="field">
+            <label for="vault-age">Age (years)</label>
+            <input id="vault-age" type="number" min="16" max="99" value="20" />
+          </div>
+          <div class="field">
+            <label for="vault-handedness">Handedness</label>
+            <select id="vault-handedness">
+              <option value="right">Right-handed</option>
+              <option value="left">Left-handed</option>
+              <option value="ambidextrous">Ambidextrous</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="vault-languages">Fluent languages (comma-separated)</label>
+            <input id="vault-languages" type="text" value="english, korean" />
+          </div>
+          <div class="field">
+            <label for="vault-washout-days">Days since last TMS/tDCS session</label>
+            <input id="vault-washout-days" type="number" min="0" max="365" value="30" />
+          </div>
+          <div class="field">
+            <label for="vault-hours-cap">Weekly study cap (hours)</label>
+            <input id="vault-hours-cap" type="number" min="0.5" max="20" step="0.5" value="4" />
+          </div>
+          <div class="field">
+            <label for="pseudonym-input">Anonymous Pseudonym (for receipts)</label>
+            <input id="pseudonym-input" type="text" maxlength="24" value="P-BLIND-2027" />
+          </div>
+        </div>
+
+        <div class="checks-grid">
+          <label><input id="vault-mri-implant" type="checkbox" checked /> Metallic implant / bonded dental retainer</label>
+          <label><input id="vault-claustrophobia" type="checkbox" /> Claustrophobia in enclosed scanners</label>
+          <label><input id="vault-pregnancy" type="checkbox" /> Currently pregnant (precautionary MRI/TMS)</label>
+          <label><input id="vault-seizure" type="checkbox" /> Personal history of seizures / epilepsy</label>
+          <label><input id="vault-medication" type="checkbox" /> Psychoactive / seizure-threshold medication</label>
+          <label><input id="vault-hearing" type="checkbox" checked /> Normal or corrected hearing</label>
+          <label><input id="vault-vision" type="checkbox" checked /> Normal or corrected vision</label>
+          <label><input id="vault-scalp" type="checkbox" /> Active scalp skin condition (EEG cap)</label>
+          <label><input id="vault-vocal" type="checkbox" /> Acute vocal strain / sore throat</label>
+          <label><input id="vault-sleep" type="checkbox" /> Diagnosed chronic sleep disorder</label>
+        </div>
+
+        <details>
+          <summary>Optional private notes tested by Egress Guard (never sent to LLM or labs)</summary>
+          <div class="vault-grid" style="margin-top: 10px;">
+            <div class="field">
+              <label for="vault-private-implant">Sealed implant note</label>
+              <input id="vault-private-implant" type="text" maxlength="160" />
+            </div>
+            <div class="field">
+              <label for="vault-private-med">Sealed medication note</label>
+              <input id="vault-private-med" type="text" maxlength="160" />
+            </div>
+            <div class="field">
+              <label for="vault-private-notes">Sealed personal note</label>
+              <input id="vault-private-notes" type="text" maxlength="160" />
+            </div>
+          </div>
+        </details>
+
+        <div style="margin-top: 14px;">
+          <button type="submit" class="btn btn-primary">Save to Local Sealed Vault &amp; Re-Screen</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- STEP 2: BLIND ELIGIBILITY MATRIX & WASHOUT CHECKER -->
+    <section class="panel" aria-labelledby="matrix-heading">
+      <div class="panel-head">
+        <h2 id="matrix-heading">Local Blind Eligibility Matrix &amp; Cross-Study Washout Check</h2>
+        <span class="step-tag">Step 2 · Deterministic Code Decides</span>
+      </div>
+      <p class="muted">
+        Deterministic browser code evaluates both peer labs' public rule tables locally. Labs never learn why you were excluded — only opaque public category codes appear in tool receipts.
+      </p>
+
+      <div class="table-wrap">
+        <table class="screening-table">
+          <thead>
+            <tr>
+              <th>Demo Study Protocol &amp; Peer Lab</th>
+              <th>Modality</th>
+              <th>Compensation</th>
+              <th>Local Screening Verdict</th>
+              <th>Slot (Jan 2027)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="screening-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="washout-panel" class="washout-box washout-ok" role="status">
+        Computing cross-study washout check…
+      </div>
+
+      <div class="two-col">
+        <div class="diff-card diff-sealed">
+          <h3>Kept Sealed in Your Browser (0 Bytes Sent)</h3>
+          <p class="sub">Never placed in LLM chat history, tool outputs, or peer requests.</p>
+          <pre id="diff-sealed"></pre>
+        </div>
+        <div class="diff-card diff-shared">
+          <h3>Minimal Eligibility Proof Shared Only After Consent</h3>
+          <p class="sub">What the lab receives if you approve the Informed-Consent Dialog.</p>
+          <pre id="diff-shared"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: EGRESS PRIVACY FIREWALL & CRYPTOGRAPHIC RECEIPTS -->
+    <section class="panel" aria-labelledby="security-heading">
+      <div class="panel-head">
+        <h2 id="security-heading">Active Egress Privacy Firewall &amp; Signed Receipts</h2>
+        <span class="step-tag">Step 3 · Zero-Leakage &amp; Web Crypto Proof</span>
+      </div>
+
+      <div class="two-col" style="margin-top: 0;">
+        <div>
+          <h3>Egress Guard Stress-Test (<code>sly-eligibility-kit/egress-guard.js</code>)</h3>
+          <p class="muted">
+            Wraps the official runtime's <code>engine.onConsent</code> hook. Every outgoing peer request is scanned for emails, phone numbers, NHS IDs, special-category health terms, and sealed vault values before any network fetch.
+          </p>
+          <div class="preset-row">
+            <button type="button" id="btn-test-safe-consent" class="btn">Test Safe Lab Request (Consent Card)</button>
+            <button type="button" id="btn-test-leak-block" class="btn btn-danger">Simulate Health/PII Leak Attempt (Blocked)</button>
+          </div>
+          <div id="egress-alert" class="egress-alert" hidden role="alert"></div>
+          <ul id="egress-log" class="egress-list"></ul>
+        </div>
+
+        <div>
+          <h3>Signed Minimal-Disclosure Receipts (ECDSA P-256 + SHA-256)</h3>
+          <p class="muted">
+            Clicking <strong>Blind Enroll</strong> (or asking the assistant) opens a plain-English Informed-Consent Dialog with optimistic version checking, then signs a tamper-evident receipt with <code>rawHealthFieldsShared: 0</code>.
+          </p>
+          <div id="receipts-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: OFFICIAL OPEN AGENTIC WEB BROWSER RUNTIME -->
+    <section id="assistant" class="panel assistant" aria-labelledby="assistant-heading">
+      <div class="panel-head">
+        <h2 id="assistant-heading">Open Agentic Web Assistant (In-Browser Neuro SAN Network)</h2>
+        <span class="step-tag">Step 4 · Unmodified Official Runtime + BYOK</span>
+      </div>
+      <p>
+        Runs a 2-agent portable Neuro SAN network (<code>participant_coordinator</code> + separate-permission <code>enrollment_desk</code>) directly in your browser using your own API key (<strong>Connect with Otari</strong>, OpenRouter, or any CORS-enabled OpenAI-compatible router).
+      </p>
+      <div class="preset-row">
+        <button type="button" id="btn-recorded-demo" class="btn">Play Recorded Demo Walkthrough (No Live LLM)</button>
+      </div>
+      <div id="recorded-demo-drawer" class="recorded-drawer" hidden></div>
+
+      <p class="assistant-note">
+        <strong>Transparency note:</strong> When you enter an API key and chat below, your chat messages and minimal tool receipts (yes/no eligibility verdicts and opaque failure categories — never raw sealed health answers) go to the LLM provider you select in AI model settings. You explicitly confirm peer contacts on a Consent Card and sign receipts behind an Informed-Consent Dialog.
+      </p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the local workbench above remains fully usable.</p>
+
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <strong>BlindScreen</strong> · Open-source MIT License · Built for the Open Agentic Web Challenge with the unmodified <code>cognizant-ai-labs/agentic-web</code> browser runtime and reusable <code>packages/sly-eligibility-kit</code>.
+      <ul>
+        <li><a href="https://www.gov.uk/government/publications/safety-guidelines-for-magnetic-resonance-imaging-equipment-in-clinical-use" target="_blank" rel="noopener noreferrer">MHRA Safety Guidelines for MRI Equipment in Clinical Use (2021)</a></li>
+        <li><a href="https://doi.org/10.1016/j.clinph.2020.10.003" target="_blank" rel="noopener noreferrer">Rossi et al. (2021) IFCN Safety and Recommendations for TMS Use in Healthy Subjects</a></li>
+        <li><a href="https://www.bps.org.uk/guideline/bps-code-human-research-ethics" target="_blank" rel="noopener noreferrer">British Psychological Society Code of Human Research Ethics (2021)</a></li>
+        <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/special-category-data/" target="_blank" rel="noopener noreferrer">UK ICO Special Category Data Guidance (UK GDPR Article 9)</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

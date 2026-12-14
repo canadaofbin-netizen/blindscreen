@@ -1,0 +1,89 @@
+{
+  "brand": "BlindScreen Participant Desk",
+  "networks": [
+    {
+      "name": "blindscreen_desk",
+      "front_man": "participant_coordinator",
+      "hocon": "./blindscreen_desk.network.json",
+      "description": "Screen your browser-local sealed health profile against open psychology, neuroscience, and speech research studies, check cross-study washout conflicts, ask peer lab sites after consent, and sign minimal-disclosure eligibility receipts.",
+      "tags": [
+        "agentified-website",
+        "privacy-preserving",
+        "research-ethics",
+        "psychology",
+        "neuroscience",
+        "sly-data",
+        "mozilla-otari"
+      ],
+      "sample_queries": [
+        "Screen my sealed profile against all open demo studies and summarize which ones I qualify for.",
+        "Check if pairing neuro-eeg-vis-wm and speech-sleep-vocab creates any washout or schedule conflict.",
+        "Update my shortlist to speech-bilingual-sin and neuro-eeg-vis-wm.",
+        "Sign a blind enrollment receipt for speech-bilingual-sin at slot SIN-20270114-1300 using pseudonym P-BLIND-2027.",
+        "Ask the Neuroimaging Lab what fMRI, TMS, and EEG protocols and January 2027 slots it publishes.",
+        "Can you send my medical notes or real email address directly to a lab?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://canadaofbin-netizen.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner lab sites in allowed_peers after visitor consent and Egress Guard inspection, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "blindscreen_desk",
+    "front_man": "participant_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4e89"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "blindscreen_desk",
+        "front_man": "participant_coordinator",
+        "aliases": [
+          "blindscreen_desk",
+          "participant_coordinator"
+        ],
+        "url": "blindscreen_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "screen_studies",
+      "check_washout_plan",
+      "save_shortlist",
+      "issue_blind_enrollment"
+    ]
+  }
+}
