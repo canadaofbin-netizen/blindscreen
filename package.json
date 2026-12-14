@@ -1,0 +1,19 @@
+{
+  "name": "blindscreen-open-agentic-web",
+  "version": "2.0.0",
+  "private": false,
+  "type": "module",
+  "license": "MIT",
+  "description": "BlindScreen: Consent-first research-participant matching for the Open Agentic Web (MVP Profile 0.3), with sealed sly_data screening, deterministic cross-study washout checks, and reusable sly-eligibility-kit.",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build_all.mjs",
+    "check": "node scripts/build_all.mjs --check",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "serve": "node scripts/serve_multi_origin.mjs",
+    "configure-origins": "node scripts/configure_origins.mjs",
+    "verify:browser": "node scripts/verify_browser.mjs"
+  }
+}

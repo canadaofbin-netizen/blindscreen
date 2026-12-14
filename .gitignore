@@ -1,0 +1,28 @@
+# Secrets, environment files, and private credentials
+.env
+.env.*
+*.pem
+*.key
+key.env
+secrets/
+*promo*
+*voucher*
+
+# Internal hackathon scratch / planning / archived v1 / vendor reference docs
+SPEC_AND_DOCS.md
+TASK_V2.md
+otari_docs_full.md
+otari_docs_index.md
+_archive_v1/
+agentic-web-spec/
+.tmp_multi_origin/
+
+# Dependencies, caches, logs, and OS junk
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.log
+.DS_Store
+Thumbs.db
