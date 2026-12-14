@@ -1,0 +1,80 @@
+{
+  "brand": "Bloomsbury Speech & Language Lab (Demo)",
+  "networks": [
+    {
+      "name": "speech_language_lab",
+      "front_man": "speech_lab_desk",
+      "hocon": "./speech_language_lab.network.json",
+      "description": "Browse sample bilingual speech-in-noise, conversational acoustics, and overnight vocabulary consolidation protocols, public eligibility criteria tables, and open slots at Bloomsbury Speech & Psycholinguistics Lab (Demo Site).",
+      "tags": [
+        "agentified-website",
+        "research-lab-demo",
+        "psycholinguistics",
+        "blind-screening"
+      ],
+      "sample_queries": [
+        "Which speech and psycholinguistics studies are currently open and how much do they pay?",
+        "Show the full eligibility rule table for speech-bilingual-sin.",
+        "List open January 2027 slots for speech-sleep-vocab.",
+        "Can you store my hearing test record or real name in chat?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Read-only public study protocol node. Callable by any participant agent via its action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "speech_language_lab",
+    "front_man": "speech_lab_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1b4d3e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "speech_language_lab",
+        "front_man": "speech_lab_desk",
+        "aliases": [
+          "speech_language_lab",
+          "speech_lab_desk"
+        ],
+        "url": "speech_language_lab"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_lab_state",
+      "get_study_protocol",
+      "list_open_slots"
+    ]
+  }
+}

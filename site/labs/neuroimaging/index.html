@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bloomsbury Cognitive Neuroimaging Lab (Demo Peer) — BlindScreen</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./lab-page.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="lab-header">
+    <div class="wrap">
+      <p class="eyebrow">Open Agentic Web Peer Lab · Demo / Sample Protocols</p>
+      <h1>Bloomsbury Cognitive Neuroimaging Lab</h1>
+      <p class="subtitle">
+        Independent agentified research lab publishing structured public inclusion/exclusion rules so participants can screen privately in their own browser without sending medical data to this site.
+      </p>
+      <p class="nav-links">
+        <a href="../../index.html">← Back to BlindScreen Participant Desk</a>
+        · <a href="./agent-manifest.json">agent-manifest.json</a>
+        · <a href="./neuroimaging_lab.network.json">neuroimaging_lab.network.json</a>
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="demo-banner" role="note">
+      <strong>Sample / Demo Lab Site:</strong> These protocols are illustrative examples grounded in published
+      <a href="https://www.gov.uk/government/publications/safety-guidelines-for-magnetic-resonance-imaging-equipment-in-clinical-use" target="_blank" rel="noopener noreferrer">MHRA MRI Safety Guidelines (2021)</a>,
+      <a href="https://doi.org/10.1016/j.clinph.2020.10.003" target="_blank" rel="noopener noreferrer">Rossi et al. IFCN TMS Safety Consensus (2021)</a>, and the
+      <a href="https://www.bps.org.uk/guideline/bps-code-human-research-ethics" target="_blank" rel="noopener noreferrer">BPS Code of Human Research Ethics (2021)</a>. No real participant data is collected.
+    </div>
+
+    <section aria-labelledby="studies-heading">
+      <h2 id="studies-heading">Published Study Protocols (Read-Only Action Bridge Enabled)</h2>
+      <div id="study-list" class="study-grid"></div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the Neuroimaging Lab Agent</h2>
+      <p>Ask about published fMRI, TMS, and EEG protocols, washout intervals, and open slots. Other agentic websites can call this network via <code>bridge/action-bridge.html</code>.</p>
+      <p class="assistant-note">Your messages and this page's public protocol data go to the LLM provider you choose in AI model settings below. Do not enter private medical information in chat.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… You can still read all protocols above directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

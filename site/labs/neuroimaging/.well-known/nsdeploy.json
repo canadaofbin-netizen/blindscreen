@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "neuroimaging_lab",
+      "front_man": "neuroimaging_lab_desk",
+      "aliases": [
+        "neuroimaging_lab",
+        "neuroimaging_lab_desk"
+      ],
+      "url": "neuroimaging_lab"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

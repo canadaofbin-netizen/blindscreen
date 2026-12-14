@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "neuroimaging_lab"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

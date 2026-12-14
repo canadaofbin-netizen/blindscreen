@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "speech_language_lab",
+      "front_man": "speech_lab_desk",
+      "aliases": [
+        "speech_language_lab",
+        "speech_lab_desk"
+      ],
+      "url": "speech_language_lab"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
