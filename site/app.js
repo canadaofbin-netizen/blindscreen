@@ -845,11 +845,15 @@ export class App {
   bindDom() {
     if (typeof document === "undefined") return;
 
-    document.querySelectorAll("[data-preset]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        this.loadPreset(btn.dataset.preset);
+    const presetRow = document.querySelector("#preset-row");
+    if (presetRow) {
+      presetRow.addEventListener("click", (event) => {
+        const btn = event.target?.closest?.("[data-preset]");
+        if (btn) {
+          this.loadPreset(btn.dataset.preset);
+        }
       });
-    });
+    }
 
     const vaultForm = document.querySelector("#vault-form");
     if (vaultForm) {
